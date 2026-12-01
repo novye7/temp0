@@ -1,22 +1,35 @@
-# Tempo
+# ![temp0](assets/cover.jpg)
 
-Tempo 是一个帮编程 Agent 整理临时文件的 Skill。调试脚本、日志、截图和预览都放在项目根目录的 `.scratchpad/`，每项任务一个子目录。继续上次的工作时可以复用同一个目录，清理时也能按任务处理。
+temp0 给编程 Agent 一个放临时文件的地方。调试脚本、日志和截图都放进项目根目录的 `.scratchpad/`，每项任务一个目录。下次接着做，还能找到上次的现场。
 
 ## 安装
 
-如果你的 Agent 使用个人 Skill 目录 `~/.agents/skills/`，可以直接克隆本仓库。
+如果你的 Agent 从 `~/.agents/skills/` 加载 Skill，运行：
 
 ```sh
 mkdir -p ~/.agents/skills
-git clone https://github.com/novye7/tempo.git ~/.agents/skills/tempo
+git clone https://github.com/novye7/temp0.git ~/.agents/skills/temp0
 ```
+
+如果使用其他 Skill 目录，把克隆命令的目标路径换成对应目录下的 `temp0/` 即可。
 
 ## 使用
 
-例如，向 Agent 提出「用 Tempo 整理这次简历排版的预览」。它可以将预览存为 `.scratchpad/2026-12-01-resume-preview/page-1.png`。首次创建目录时，Agent 会在 `.scratchpad/.gitignore` 中写入 `*`，让这些文件留在本地。
+> 用 temp0 排查导出时少了一页的问题，把复现脚本、日志和预览图放在一起。
 
-完整的目录约定和清理规则见 [SKILL.md](SKILL.md)。
+Agent 会为这次排查建一个目录。例如：
 
-## 许可证
+```text
+.scratchpad/
+├── .gitignore
+└── 2026-12-01-export-check/
+    ├── reproduce.py
+    ├── run.log
+    └── page-preview.png
+```
 
-[MIT](LICENSE)
+第一次创建 `.scratchpad/` 时，Agent 会在里面的 `.gitignore` 写一行 `*`。这样，Git 会忽略这些临时文件，仓库根目录的忽略规则也无需修改。
+
+之后说「接着查上次少页的问题」，Agent 会继续用同一目录。文件默认保留。说「清理这次导出排查的临时文件」时，Agent 会先列出要删除的目录，等你确认。
+
+[完整 Skill 约定](SKILL.md) · [MIT 许可证](LICENSE)
